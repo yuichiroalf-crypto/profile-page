@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岡本裕一郎 | Profile</title>
+<style>
+  :root{
+    --navy: #0f1c2e;
+    --navy-deep: #0a1420;
+    --gold: #c9a55c;
+    --gold-light: #e8d5a8;
+    --ink: #1a1a1a;
+    --paper: #f7f5f0;
+    --muted: #6b7280;
+    --line: #e5e0d5;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Yu Gothic", "游ゴシック", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 96px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,165,92,0.25);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -160px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,165,92,0.15);
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .avatar {
+    width: 148px;
+    height: 148px;
+    min-width: 148px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    border: 3px solid rgba(255,255,255,0.15);
+  }
+  .avatar svg, .avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .hero-text .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,165,92,0.4);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero-text h1 {
+    margin: 0 0 6px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .hero-text .en-name {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 14px;
+  }
+  .hero-text .tagline {
+    font-size: 17px;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .label .num {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+  .label h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about p {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 16px;
+  }
+
+  /* ---------- STRENGTHS ---------- */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .strength-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 20px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .strength-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15,28,46,0.08);
+  }
+  .strength-card .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .strength-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .strength-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .t-item {
+    position: relative;
+    padding-bottom: 30px;
+  }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .t-item .period {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .t-item h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .t-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+  }
+  .t-item .tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--navy);
+    background: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+
+  /* ---------- VISION ---------- */
+  .vision {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vision::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(201,165,92,0.18), transparent 60%);
+  }
+  .vision-inner { position: relative; z-index: 1; }
+  .vision .quote-mark {
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .vision h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+  .vision p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin: 0 0 10px;
+  }
+  .vision .highlight {
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact {
+    text-align: center;
+    padding-bottom: 90px;
+  }
+  .contact p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .contact .badge {
+    display: inline-block;
+    margin-top: 14px;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 999px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 560px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .label::after { display: none; }
+    .hero-text h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="avatar">
+        <img src="avatar.png" alt="岡本裕一郎">
+      </div>
+      <div class="hero-text">
+        <span class="eyebrow">PROFILE</span>
+        <h1>岡本 裕一郎</h1>
+        <div class="en-name">YUICHIRO OKAMOTO</div>
+        <div class="tagline">海外で事業展開模索中</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about">
+    <div class="label"><span class="num">01</span><h2>About</h2></div>
+    <p>
+      フリーランスとして大手企業向けのコンサルティング業に従事。これまでSAP導入プロジェクトやBPR（業務プロセス改革）を中心に、
+      精密機器・医療・エネルギー・物流・金融など幅広い業界でPM／PMOとして参画してきました。
+    </p>
+    <p>
+      現在は大手精密機器メーカーのSAP S/4HANA導入プロジェクトにて、世界69拠点を対象とした全体PMOを担当。
+      インドやシンガポールなど海外拠点との折衝・ファシリテーションも数多く手がけています。
+    </p>
+  </section>
+
+  <section class="section strengths">
+    <div class="label"><span class="num">02</span><h2>Strengths</h2></div>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="icon">01</div>
+        <h3>コミュニケーション力</h3>
+        <p>経営層から海外拠点まで、立場の異なる関係者をつなぐ調整・ファシリテーションが得意。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">02</div>
+        <h3>行動力</h3>
+        <p>課題を見つけたらまず動く。現状分析から実行までを自ら推進するスタイル。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">03</div>
+        <h3>キャッチアップの速さ</h3>
+        <p>SAP・BPR・新規事業領域など、初見のテーマでも短期間で要点を掴み実務に落とし込む。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">04</div>
+        <h3>グローバル案件対応</h3>
+        <p>インド・シンガポール等の海外拠点とのMTGマネジメント、多国籍プロジェクトの運営経験。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section career">
+    <div class="label"><span class="num">03</span><h2>Career Highlights</h2></div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="period">2025.07 - 現在</div>
+        <h3>大手精密機器メーカー SAP S/4HANA 導入PJ</h3>
+        <p>全体PMOとして世界69拠点のプロジェクト運営・管理を担当。海外拠点との定例会議ファシリテーションも主導。</p>
+        <span class="tag">全体PMO</span><span class="tag">ITコンサル</span>
+      </div>
+      <div class="t-item">
+        <div class="period">2023.02 - 2024.01</div>
+        <h3>大手医療メーカー SAP S/4 デジタル化支援</h3>
+        <p>連結会計システム導入における権限チームを主幹。ベンダー（インド・シンガポール）とユーザー間の調整をマネージャーとして推進。</p>
+        <span class="tag">マネージャー</span>
+      </div>
+      <div class="t-item">
+        <div class="period">2019.10 - 2020.12</div>
+        <h3>大手エネルギー会社 SAPシステム統合PJ</h3>
+        <p>連結会計システム導入の移行WG PM、および全体PMOとして課題・進捗管理を推進。</p>
+        <span class="tag">PM</span><span class="tag">PMO</span>
+      </div>
+      <div class="t-item">
+        <div class="period">2010.11 - 2015.02</div>
+        <h3>複数社の経営支援(経営コンサルタント)</h3>
+        <p>経営理念・ビジョン策定からBPR、組織改革までを一貫支援。ある旅館では全体コストの3割・年間約600万円の削減を実現し、赤字企業の黒字化に貢献。</p>
+        <span class="tag">経営コンサル</span><span class="tag">BPR</span>
+      </div>
+      <div class="t-item">
+        <div class="period">2003.04 - 2009.08</div>
+        <h3>外資医療福祉機器メーカー 営業</h3>
+        <p>提案型営業・営業支援施策の立案実行・チームマネジメントに従事。売上は前年比120%平均で推移。</p>
+        <span class="tag">営業</span><span class="tag">チームマネジメント</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="vision">
+      <div class="vision-inner">
+        <div class="quote-mark">"</div>
+        <h2>次に見据えるもの</h2>
+        <p>
+          最終的な目標は、<span class="highlight">海外で温泉旅館を経営すること</span>。
+        </p>
+        <p>
+          経営コンサルタント時代に、実際に旅館の経営改善を支援し、コストの3割・年間約600万円の削減を実現した経験があります。
+          これまで培ってきたBPR・経営支援・グローバルプロジェクトマネジメントの知見を、
+          今度は自分自身の事業として形にしていきたいと考えています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <div class="label"><span class="num">04</span><h2>Contact</h2></div>
+    <p>連絡先・SNSは現在準備中です。</p>
+    <div class="badge">Coming soon</div>
+  </section>
+
+  <footer>&copy; 2026 Yuichiro Okamoto</footer>
+
+</body>
+</html>
